@@ -1,0 +1,91 @@
+# mulle-gfx
+
+> 2D geometry, colour and raster in plain C. mulle-gfx combines CoreGraphics-style
+> geometry, arbitrary vector paths, an RGBA colour model and integer bitmaps into
+> one library with one umbrella header, for the mulle ecosystem.
+
+## What it is
+
+mulle-gfx is a C library for 2D graphics. It keeps two worlds apart and lets a
+frame bridge them:
+
+- **Geometry** (floating point): points, rects, sizes, angles and circles, in
+  resolution-independent logical points.
+- **Raster** (integer): bitmaps with a packed, self-describing pixel format, in
+  device pixels.
+
+A shape is described once with a path, sampled by a frame, and stored as pixels.
+Colour travels alongside as the ink. Nothing requires a GPU, a window or a
+platform — only bytes you own.
+
+The headline types are the familiar CoreGraphics ones: `CGPoint`, `CGSize`,
+`CGRect`, `CGColor` and `CGPath`. Types prefixed `CA` are the project's own:
+`CAAngle`, `CACircle`, `CAPolarPoint`, `CARotation`, `CAQuadraticBezier`.
+
+## Components
+
+mulle-gfx is an amalgamation of nine libraries around one umbrella header
+(`<mulle-gfx/mulle-gfx.h>`). Each is also a standalone project.
+
+- `mulle-geometry` — points, rects, sizes, angles, circles
+- `mulle-path` — `CGPath`: lines, béziers and arcs; hit testing; animation
+- `mulle-frame` — rasterize geometry onto a framebuffer
+- `mulle-bitmap` — `CGBitmap`, packed encodings, load via `stb_image`, write
+  via `stb_image_write`, resize via `stb_image_resize2`
+- `mulle-color` — `CGColor`: RGBA float, HSL, HSV, OKLab and named colours
+- `mulle-hexcolor` — `CGHexColor`, the compact 32-bit transport colour
+- `mulle-layout` — allocation-free, immediate-mode rectangle layout
+- `mulle-quadtree` — tracking rectangles and hit testing, loosely based on
+  Kvad (MIT) by appscape gmbh
+- `mulle-fparray` — growable arrays of float, for animation
+
+The amalgamation bundles `mulle-bitmap`'s `stb_image`, `stb_image_write` and
+`stb_image_resize2`.
+
+## Building
+
+mulle-gfx is built with CMake and the C compiler you already have. Fetch it with
+`FetchContent` and link the `mulle-gfx` target:
+
+```cmake
+include( FetchContent)
+FetchContent_Declare( mulle-gfx
+   GIT_REPOSITORY https://github.com/mulle-gfx/mulle-gfx.git
+   GIT_TAG        "master")
+FetchContent_MakeAvailable( mulle-gfx)
+
+add_executable( hello-gfx src/main.c)
+target_link_libraries( hello-gfx PRIVATE mulle-gfx)
+```
+
+```c
+#include <mulle-gfx/mulle-gfx.h>
+
+int  main( void)
+{
+   CGRect  rect = CGRectMake( 0.0, 0.0, 320.0, 200.0);
+   return( 0);
+}
+```
+
+## Related projects
+
+- MulleUI — user interface classes built on mulle-gfx:
+  https://github.com/mulleui
+- MulleObjC — the Objective-C root classes these types plug into:
+  https://github.com/mulle-objc/MulleObjC
+- mulle-core — the amalgamated C library underneath:
+  https://mulle-core.github.io/
+- mulle-sde — dependency and build tooling:
+  https://mulle-sde.github.io/
+- mulle-objc — the language and runtime ecosystem:
+  https://mulle-objc.github.io/
+- mulle-cc — the C and Objective-C compiler:
+  https://mulle-cc.github.io/
+
+## Links
+
+- Homepage: https://mulle-gfx.github.io/
+- Organization: https://github.com/mulle-gfx
+- Discord: https://discord.gg/5PAnRR28aM
+- Author: Nat! (Mulle kybernetiK), https://www.mulle-kybernetik.com/weblog

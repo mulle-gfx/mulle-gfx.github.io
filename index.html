@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <meta name="theme-color" content="#0e0c0a">
+
+   <title>mulle-gfx — 2D geometry, colour and raster in plain C</title>
+   <meta name="description" content="mulle-gfx is a C library for 2D graphics: CoreGraphics-style points, rects, paths and Bézier curves, an RGBA colour model, and integer bitmaps.">
+   <meta name="keywords" content="mulle-gfx, C, 2D graphics, geometry, CGRect, CGPoint, CGPath, Bézier, rasterization, bitmap, framebuffer, color, CGColor, quadtree, layout, CoreGraphics, mulle-objc, BSD">
+   <meta name="robots" content="index,follow">
+   <meta name="author" content="Mulle kybernetiK (Nat!)">
+
+   <!-- social -->
+   <meta property="og:title" content="mulle-gfx — 2D geometry, colour and raster in plain C">
+   <meta property="og:description" content="CoreGraphics-style types, paths and Bézier curves, an RGBA colour model, and integer bitmaps. Plain C.">
+   <meta property="og:type" content="website">
+   <meta property="og:url" content="https://mulle-gfx.github.io/">
+   <meta property="og:site_name" content="mulle-gfx">
+   <meta property="og:image" content="https://mulle-gfx.github.io/assets/social.png?v=2">
+   <meta property="og:image:type" content="image/png">
+   <meta property="og:image:width" content="1200">
+   <meta property="og:image:height" content="675">
+   <meta property="og:image:alt" content="mulle-gfx — 2D geometry, colour and raster in plain C">
+   <meta name="twitter:card" content="summary_large_image">
+   <meta name="twitter:site" content="@mulle_nat">
+   <meta name="twitter:creator" content="@mulle_nat">
+   <meta name="twitter:title" content="mulle-gfx — 2D geometry, colour and raster in plain C">
+   <meta name="twitter:description" content="CoreGraphics-style types, paths and Bézier curves, an RGBA colour model, and integer bitmaps. Plain C.">
+   <meta name="twitter:image" content="https://mulle-gfx.github.io/assets/social.png?v=2">
+   <meta name="twitter:image:alt" content="mulle-gfx — 2D geometry, colour and raster in plain C">
+
+   <link rel="stylesheet" href="style.css">
+   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+   <link rel="alternate" type="text/markdown" href="llms.txt" title="mulle-gfx for AI assistants">
+
+   <script type="application/ld+json">
+   {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "mulle-gfx",
+      "description": "A plain-C library for 2D graphics: CoreGraphics-style geometry, arbitrary vector paths with Bézier curves and arcs, an RGBA/HSL/OKLab colour model, integer bitmaps with a packed pixel-format descriptor, a frame that rasterizes geometry onto a framebuffer, allocation-free rectangle layout and a quadtree for hit testing.",
+      "programmingLanguage": "C",
+      "runtimePlatform": ["Linux", "macOS", "Windows"],
+      "license": "https://opensource.org/licenses/BSD-3-Clause",
+      "url": "https://mulle-gfx.github.io/",
+      "codeRepository": "https://github.com/mulle-gfx",
+      "keywords": ["2D graphics", "geometry", "CGRect", "CGPoint", "CGPath", "Bézier", "rasterization", "framebuffer", "bitmap", "CGColor", "OKLab", "quadtree", "layout", "CoreGraphics", "C"],
+      "author": { "@type": "Person", "name": "Nat!", "url": "https://www.mulle-kybernetik.com/weblog" },
+      "isPartOf": { "@type": "SoftwareApplication", "name": "MulleUI", "url": "https://github.com/mulleui" }
+   }
+   </script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+   <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="mulle-gfx home">
+         <span class="brand-mark" aria-hidden="true">gfx</span>
+         <span class="brand-name">mulle-gfx</span>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+         <a href="#projects">Projects</a>
+         <a class="nav-cta" href="https://github.com/mulle-gfx" rel="noopener">GitHub ↗</a>
+      </nav>
+
+      <details class="menu">
+         <summary aria-label="Open menu">index <span aria-hidden="true">＋</span></summary>
+         <nav class="menu-panel" aria-label="Sections">
+            <a href="#projects">Projects</a>
+            <a href="https://github.com/mulle-gfx" rel="noopener">GitHub ↗</a>
+         </nav>
+      </details>
+   </div>
+</header>
+
+<main id="main">
+
+   <!-- ============================================================ HERO -->
+   <section class="hero" id="top">
+      <div class="wrap hero-grid">
+
+         <div class="hero-copy">
+            <p class="kicker"><i aria-hidden="true"></i> geometry · paths · colour · bitmaps · plain C</p>
+
+            <h1>mulle-gfx</h1>
+
+            <p class="hero-sub">
+               2D geometry, colour and raster in plain C: CoreGraphics-style points,
+               rects, paths and Bézier curves, an RGBA colour model with HSL, HSV and
+               OKLab, and integer bitmaps.
+            </p>
+         </div>
+
+         <figure class="hero-demo">
+            <img src="assets/demo-gouraud.svg" width="760" height="500" loading="lazy"
+                 alt="A framebuffer demo: a square shaded by smooth four-corner colour interpolation — red, yellow, green and blue — surrounded by its circumscribed circle, crossed by its two diagonals and holding an inscribed circle, on a dark graph-paper ground.">
+            <figcaption>mulle-gfx demo — a Gouraud-shaded rectangle, rasterized onto a framebuffer.</figcaption>
+         </figure>
+
+      </div>
+   </section>
+
+   <!-- ========================================================== PROJECTS -->
+   <section class="section" id="projects">
+      <header class="sec-head">
+         <p class="sec-num">01 / projects</p>
+         <div>
+            <h2>The projects.</h2>
+            <p class="sec-lead">
+               mulle-gfx is an amalgamation of nine libraries around one umbrella
+               header.
+            </p>
+         </div>
+      </header>
+
+      <div class="gallery">
+         <a class="gcard" style="--top: #6ac5d4" href="https://github.com/mulle-gfx/mulle-geometry" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">📐</span><span class="gcard-name">mulle-geometry</span></span>
+            <span class="gcard-desc">CGRect, CGPoint and CGSize, plus the project's own CAAngle, CACircle and CAPolarPoint.</span>
+            <span class="gcard-repo">mulle-gfx / mulle-geometry ↗</span>
+         </a>
+         <a class="gcard" style="--top: #2a84eb" href="https://github.com/mulle-gfx/mulle-path" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🌀</span><span class="gcard-name">mulle-path</span></span>
+            <span class="gcard-desc">CGPath drawing commands — line, bezier, quad and arc — with hit testing and animation along a path.</span>
+            <span class="gcard-repo">mulle-gfx / mulle-path ↗</span>
+         </a>
+         <a class="gcard" style="--top: #ebb02a" href="https://github.com/mulle-gfx/mulle-frame" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🖼️</span><span class="gcard-name">mulle-frame</span></span>
+            <span class="gcard-desc">The frame that turns drawing code into pixels, bridging geometry and bitmap. Window libraries supply the framebuffer.</span>
+            <span class="gcard-repo">mulle-gfx / mulle-frame ↗</span>
+         </a>
+         <a class="gcard" style="--top: #a75cb8" href="https://github.com/mulle-gfx/mulle-bitmap" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">👾</span><span class="gcard-name">mulle-bitmap</span></span>
+            <span class="gcard-desc">CGBitmap and integer pixel geometry: packed pixel formats, conversion, image loading and writing via stb_image and stb_image_write, resizing via stb_image_resize2.</span>
+            <span class="gcard-repo">mulle-gfx / mulle-bitmap ↗</span>
+         </a>
+         <a class="gcard" style="--top: #eb962a" href="https://github.com/mulle-gfx/mulle-color" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🌈</span><span class="gcard-name">mulle-color</span></span>
+            <span class="gcard-desc">CGColor: gamma-encoded sRGB floats, built from RGB, HSL, HSV or OKLab, with luminance, WCAG contrast and dim/lighten.</span>
+            <span class="gcard-repo">mulle-gfx / mulle-color ↗</span>
+         </a>
+         <a class="gcard" style="--top: #ea9a51" href="https://github.com/mulle-gfx/mulle-hexcolor" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🎨</span><span class="gcard-name">mulle-hexcolor</span></span>
+            <span class="gcard-desc">CGHexColor: the 32-bit RGBA transport colour in CSS byte order, a compact form for storing and exchanging colours.</span>
+            <span class="gcard-repo">mulle-gfx / mulle-hexcolor ↗</span>
+         </a>
+         <a class="gcard" style="--top: #66bdcd" href="https://github.com/mulle-gfx/mulle-layout" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">📏</span><span class="gcard-name">mulle-layout</span></span>
+            <span class="gcard-desc">Allocation-free immediate-mode layout — row flow, uniform grids and content modes, all in a stack struct that lays out in a single pass.</span>
+            <span class="gcard-repo">mulle-gfx / mulle-layout ↗</span>
+         </a>
+         <a class="gcard" style="--top: #a2b84e" href="https://github.com/mulle-gfx/mulle-quadtree" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🌴</span><span class="gcard-name">mulle-quadtree</span></span>
+            <span class="gcard-desc">Feed it rectangles, then hit-test a point for the topmost match. "Mouse over" tracking, loosely based on Kvad (MIT) by appscape gmbh.</span>
+            <span class="gcard-repo">mulle-gfx / mulle-quadtree ↗</span>
+         </a>
+         <a class="gcard" style="--top: #61c2ae" href="https://github.com/mulle-gfx/mulle-fparray" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🛸</span><span class="gcard-name">mulle-fparray</span></span>
+            <span class="gcard-desc">mulle-floatarray: a growable float array with the element type fixed at compile time, used by the animation code.</span>
+            <span class="gcard-repo">mulle-gfx / mulle-fparray ↗</span>
+         </a>
+         <a class="gcard" style="--top: #21b85d" href="https://github.com/mulle-gfx/mulle-gfx" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🧩</span><span class="gcard-name">mulle-gfx</span></span>
+            <span class="gcard-desc">The amalgamation — the gfx modules bundled into one library behind mulle-gfx.h, with mulle-color kept separate so it can be used on its own. Includes mulle-bitmap's stb_image, stb_image_write and stb_image_resize2.</span>
+            <span class="gcard-repo">mulle-gfx / mulle-gfx ↗</span>
+         </a>
+         <!--
+            Not published on GitHub yet — uncomment when the repos exist.
+
+         <a class="gcard" style="--top: #ebd55b" href="https://github.com/mulle-gfx/MulleGFXFoundation" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🌛</span><span class="gcard-name">MulleGFXFoundation</span></span>
+            <span class="gcard-desc">NSValue boxing for the mulle-gfx types, so CGRect, CGPoint and friends travel through MulleObjC collections.</span>
+            <span class="gcard-repo">mulle-gfx / MulleGFXFoundation ↗</span>
+         </a>
+         <a class="gcard" style="--top: #c0cacc" href="https://github.com/mulle-gfx/perlin-noise" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🌫️</span><span class="gcard-name">perlin-noise</span></span>
+            <span class="gcard-desc">A couple of decades of Perlin noise routines in plain C — straightforward computational sequences, easy to port.</span>
+            <span class="gcard-repo">mulle-gfx / perlin-noise ↗</span>
+         </a>
+         <a class="gcard" style="--top: #5dc1eb" href="https://github.com/mulle-gfx/mulle-ntcd" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🧊</span><span class="gcard-name">mulle-ntcd</span></span>
+            <span class="gcard-desc">Vendored single-header GJK collision queries for convex shapes: overlap, separation and ray casts for game-style collision.</span>
+            <span class="gcard-repo">mulle-gfx / mulle-ntcd ↗</span>
+         </a>
+         -->
+      </div>
+
+      <p class="gallery-note">
+         The modules are also standalone projects on
+         <a href="https://github.com/mulle-gfx" rel="noopener">github.com/mulle-gfx</a>,
+         if you want only one of them.
+      </p>
+   </section>
+
+</main>
+
+<footer class="site-footer">
+   <div class="wrap footer-inner">
+      <div class="footer-top">
+         <div class="footer-brand">
+            <p class="footer-logo"><span class="brand-mark" aria-hidden="true">gfx</span> mulle-gfx</p>
+            <p>2D geometry, colour and raster in plain C.</p>
+            <p class="footer-fine">By <a href="https://www.mulle-kybernetik.com/weblog" rel="noopener">Nat! (Mulle kybernetiK)</a>.</p>
+         </div>
+
+         <div class="footer-cols">
+            <div>
+               <h4>Elsewhere</h4>
+               <a href="https://github.com/mulle-gfx" rel="noopener">Organization</a>
+               <a href="https://mulle-objc.github.io/" rel="noopener">mulle-objc</a>
+               <a href="https://mulle-cc.github.io/" rel="noopener">mulle-cc</a>
+               <a href="https://mulle-core.github.io/" rel="noopener">mulle-core</a>
+               <a href="https://mulle-sde.github.io/" rel="noopener">mulle-sde</a>
+            </div>
+            <div>
+               <h4>Community</h4>
+               <a href="https://discord.gg/5PAnRR28aM" rel="noopener">Discord</a>
+            </div>
+         </div>
+      </div>
+
+      <div class="footer-bottom">
+         <p>© 2026 Nat! · Mulle kybernetiK · BSD-3-Clause</p>
+         <p>Hand-written HTML and CSS, served from the repository root.</p>
+      </div>
+   </div>
+</footer>
+
+</body>
+</html>
