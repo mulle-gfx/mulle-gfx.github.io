@@ -25,13 +25,12 @@ geometry, colour and bitmap foundation of the mulle ecosystem.
 ## Style
 
 "Warm blue × brown": a warm near-black ground with a faint graph-paper grid, a
-warm (periwinkle) blue "vector" ink and an earthy brown "raster" ink, a
-plotter-ruler strip under the topbar, and mono labels against a serif display
-face. It is a sibling of mulle-core's lava, mulle-cc's violet neon, mulle-objc's
+warm (periwinkle) blue "vector" ink and an earthy brown "raster" ink, and mono
+labels against a serif display face. It is a sibling of mulle-core's lava, mulle-cc's violet neon, mulle-objc's
 cyan wireframe, mulle-sde's amber CRT and MulleUI's magenta-orange — same
 lively dark family, its own colour.
 
-Everything visible is semantic HTML and CSS. The mobile menu is `<details>`.
+Everything visible is semantic HTML and CSS.
 
 Each project card's top border, hover glow and name tint come from the
 `--top` custom property set inline on that card, and `--top` is the dominant

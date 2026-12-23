@@ -55,28 +55,6 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="topbar">
-   <div class="wrap topbar-inner">
-      <a class="brand" href="#top" aria-label="mulle-gfx home">
-         <span class="brand-mark" aria-hidden="true">gfx</span>
-         <span class="brand-name">mulle-gfx</span>
-      </a>
-
-      <nav class="nav" aria-label="Main navigation">
-         <a href="#projects">Projects</a>
-         <a class="nav-cta" href="https://github.com/mulle-gfx" rel="noopener">GitHub ↗</a>
-      </nav>
-
-      <details class="menu">
-         <summary aria-label="Open menu">index <span aria-hidden="true">＋</span></summary>
-         <nav class="menu-panel" aria-label="Sections">
-            <a href="#projects">Projects</a>
-            <a href="https://github.com/mulle-gfx" rel="noopener">GitHub ↗</a>
-         </nav>
-      </details>
-   </div>
-</header>
-
 <main id="main">
 
    <!-- ============================================================ HERO -->
@@ -106,47 +84,39 @@
 
    <!-- ========================================================== PROJECTS -->
    <section class="section" id="projects">
-      <header class="sec-head">
-         <p class="sec-num">01 / projects</p>
-         <div>
-            <h2>The projects.</h2>
-            <p class="sec-lead">
-               mulle-gfx is an amalgamation of nine libraries around one umbrella
-               header.
-            </p>
-         </div>
-      </header>
-
       <div class="gallery">
          <a class="gcard" style="--top: #21b85d" href="https://github.com/mulle-gfx/mulle-gfx" rel="noopener">
             <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🧩</span><span class="gcard-name">mulle-gfx</span></span>
             <span class="gcard-desc">The amalgamation — the gfx modules bundled into one library behind mulle-gfx.h, with mulle-color kept separate so it can be used on its own. Includes mulle-bitmap's stb_image, stb_image_write and stb_image_resize2.</span>
             <span class="gcard-repo">mulle-gfx / mulle-gfx ↗</span>
          </a>
-         <a class="gcard" style="--top: #6ac5d4" href="https://github.com/mulle-gfx/mulle-geometry" rel="noopener">
-            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">📐</span><span class="gcard-name">mulle-geometry</span></span>
-            <span class="gcard-desc">CGRect, CGPoint and CGSize, plus the project's own CAAngle, CACircle and CAPolarPoint.</span>
-            <span class="gcard-repo">mulle-gfx / mulle-geometry ↗</span>
+         <a class="gcard" style="--top: #eb962a" href="https://github.com/mulle-gfx/mulle-color" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🌈</span><span class="gcard-name">mulle-color</span></span>
+            <span class="gcard-desc">CGColor: gamma-encoded sRGB floats, built from RGB, HSL, HSV or OKLab, with luminance, WCAG contrast and dim/lighten.</span>
+            <span class="gcard-repo">mulle-gfx / mulle-color ↗</span>
          </a>
-         <a class="gcard" style="--top: #2a84eb" href="https://github.com/mulle-gfx/mulle-path" rel="noopener">
-            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🌀</span><span class="gcard-name">mulle-path</span></span>
-            <span class="gcard-desc">CGPath drawing commands — line, bezier, quad and arc — with hit testing and animation along a path.</span>
-            <span class="gcard-repo">mulle-gfx / mulle-path ↗</span>
+      </div>
+
+      <div class="gallery">
+         <a class="gcard" style="--top: #a75cb8" href="https://github.com/mulle-gfx/mulle-bitmap" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">👾</span><span class="gcard-name">mulle-bitmap</span></span>
+            <span class="gcard-desc">CGBitmap and integer pixel geometry: packed pixel formats, conversion, image loading and writing via stb_image and stb_image_write, resizing via stb_image_resize2.</span>
+            <span class="gcard-repo">mulle-gfx / mulle-bitmap ↗</span>
+         </a>
+         <a class="gcard" style="--top: #61c2ae" href="https://github.com/mulle-gfx/mulle-fparray" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🛸</span><span class="gcard-name">mulle-fparray</span></span>
+            <span class="gcard-desc">mulle-floatarray: a growable float array with the element type fixed at compile time, used by the animation code.</span>
+            <span class="gcard-repo">mulle-gfx / mulle-fparray ↗</span>
          </a>
          <a class="gcard" style="--top: #ebb02a" href="https://github.com/mulle-gfx/mulle-frame" rel="noopener">
             <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🖼️</span><span class="gcard-name">mulle-frame</span></span>
             <span class="gcard-desc">The frame that turns drawing code into pixels, bridging geometry and bitmap. Window libraries supply the framebuffer.</span>
             <span class="gcard-repo">mulle-gfx / mulle-frame ↗</span>
          </a>
-         <a class="gcard" style="--top: #a75cb8" href="https://github.com/mulle-gfx/mulle-bitmap" rel="noopener">
-            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">👾</span><span class="gcard-name">mulle-bitmap</span></span>
-            <span class="gcard-desc">CGBitmap and integer pixel geometry: packed pixel formats, conversion, image loading and writing via stb_image and stb_image_write, resizing via stb_image_resize2.</span>
-            <span class="gcard-repo">mulle-gfx / mulle-bitmap ↗</span>
-         </a>
-         <a class="gcard" style="--top: #eb962a" href="https://github.com/mulle-gfx/mulle-color" rel="noopener">
-            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🌈</span><span class="gcard-name">mulle-color</span></span>
-            <span class="gcard-desc">CGColor: gamma-encoded sRGB floats, built from RGB, HSL, HSV or OKLab, with luminance, WCAG contrast and dim/lighten.</span>
-            <span class="gcard-repo">mulle-gfx / mulle-color ↗</span>
+         <a class="gcard" style="--top: #6ac5d4" href="https://github.com/mulle-gfx/mulle-geometry" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">📐</span><span class="gcard-name">mulle-geometry</span></span>
+            <span class="gcard-desc">CGRect, CGPoint and CGSize, plus the project's own CAAngle, CACircle and CAPolarPoint.</span>
+            <span class="gcard-repo">mulle-gfx / mulle-geometry ↗</span>
          </a>
          <a class="gcard" style="--top: #ea9a51" href="https://github.com/mulle-gfx/mulle-hexcolor" rel="noopener">
             <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🎨</span><span class="gcard-name">mulle-hexcolor</span></span>
@@ -158,15 +128,15 @@
             <span class="gcard-desc">Allocation-free immediate-mode layout — row flow, uniform grids and content modes, all in a stack struct that lays out in a single pass.</span>
             <span class="gcard-repo">mulle-gfx / mulle-layout ↗</span>
          </a>
+         <a class="gcard" style="--top: #2a84eb" href="https://github.com/mulle-gfx/mulle-path" rel="noopener">
+            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🌀</span><span class="gcard-name">mulle-path</span></span>
+            <span class="gcard-desc">CGPath drawing commands — line, bezier, quad and arc — with hit testing and animation along a path.</span>
+            <span class="gcard-repo">mulle-gfx / mulle-path ↗</span>
+         </a>
          <a class="gcard" style="--top: #a2b84e" href="https://github.com/mulle-gfx/mulle-quadtree" rel="noopener">
             <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🌴</span><span class="gcard-name">mulle-quadtree</span></span>
             <span class="gcard-desc">Feed it rectangles, then hit-test a point for the topmost match. "Mouse over" tracking, loosely based on Kvad (MIT) by appscape gmbh.</span>
             <span class="gcard-repo">mulle-gfx / mulle-quadtree ↗</span>
-         </a>
-         <a class="gcard" style="--top: #61c2ae" href="https://github.com/mulle-gfx/mulle-fparray" rel="noopener">
-            <span class="gcard-top"><span class="gcard-icon" aria-hidden="true">🛸</span><span class="gcard-name">mulle-fparray</span></span>
-            <span class="gcard-desc">mulle-floatarray: a growable float array with the element type fixed at compile time, used by the animation code.</span>
-            <span class="gcard-repo">mulle-gfx / mulle-fparray ↗</span>
          </a>
          <!--
             Not published on GitHub yet — uncomment when the repos exist.
